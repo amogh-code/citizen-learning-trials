@@ -1,0 +1,47 @@
+{
+  "title": "Citizen Learning Trials",
+  "words": "Moth trials",
+  "what": [
+    "Pull a cord, light a lamp, and find out how your own memory works by learning eight kinds of moth.",
+    "Then run the trial yourself on pretend volunteers. Six short puzzles show how a useless study trick can look like it works.",
+    "At the end you design a trial for a real study method and see how close you get to what published reviews found."
+  ],
+  "pictures": [
+    { "src": "pictures/sheet.jpg", "say": "Pull the cord" },
+    { "src": "pictures/crowd.jpg", "say": "Where you land" },
+    { "src": "pictures/fooled.jpg", "say": "Luck looks real" },
+    { "src": "pictures/bet.jpg", "say": "Make it bet" },
+    { "src": "pictures/bench.jpg", "say": "Your own trial" }
+  ],
+  "use": [
+    "Open it and pull the cord. The moth experiment takes about two and a half minutes, or you can watch a pretend visitor do it in seconds.",
+    "Scroll down for the six trials. Each has one thing to move: a coin, a slider, two candles or a stop button.",
+    "On the last sheet, light all four lamps and run your own trial. The link remembers your settings, so you can send someone a bad trial and ask them to fix it."
+  ],
+  "built": [
+    "Every moth is drawn by code from a small set of wing measurements, so no two are the same.",
+    "The pretend visitors in the moth experiment are a small memory model that sees the same moths in the same order as you. It is tuned to match three numbers from the real 2008 study.",
+    "The betting purse is a real method for checking results as they come in. In 800 test runs of a method that does nothing, each checked 1,000 times, it was fooled no more than 1 time in 20."
+  ],
+  "stack": [
+    { "name": "JavaScript", "why": "Runs the engine and the page with no server" },
+    { "name": "Canvas", "why": "Draws the moths, the sheet and the sky" },
+    { "name": "Node test runner", "why": "Checks the statistics and the pretend crowd" },
+    { "name": "GitHub Pages", "why": "Hosts it" }
+  ],
+  "research": [
+    { "text": "120 people learned painters' styles one at a time or mixed. Mixed won for 78 in 100, and 78 in 100 said the other way was as good or better.", "source": "Kornell and Bjork, 2008", "url": "https://doi.org/10.1111/j.1467-9280.2008.02127.x" },
+    { "text": "How to bet on a result so that you can look as often as you like without being fooled.", "source": "Waudby-Smith and Ramdas", "url": "https://arxiv.org/abs/2010.09686" },
+    { "text": "Testing yourself beats reading again by about half a spread.", "source": "Adesope and others, 2017", "url": "https://doi.org/10.3102/0034654316689306" },
+    { "text": "Spreading practice out beats doing it all at once by about three quarters of a spread.", "source": "Latimier and others, 2021", "url": "https://doi.org/10.1007/s10648-020-09572-8" },
+    { "text": "Mixing kinds beats one kind at a time by about 0.4 of a spread on average.", "source": "Brunmair and Richter, 2019", "url": "https://doi.org/10.1037/bul0000209" },
+    { "text": "Guessing before you read helps by about half a spread.", "source": "St. Hilaire and others, 2023", "url": "https://doi.org/10.3758/s13423-023-02353-8" },
+    { "text": "Highlighting helps memory by about a third of a spread.", "source": "Ponce and others, 2022", "url": "https://doi.org/10.1007/s10648-021-09654-1" },
+    { "text": "Lo-fi music showed no clear effect on memory tasks.", "source": "Souza and Barbosa, 2023", "url": "https://doi.org/10.5334/joc.273" }
+  ],
+  "limits": [
+    "Your answers stay in your browser. They are not collected, so this teaches how trials work and is not yet a real study.",
+    "The volunteers in the trials are pretend. The moth crowd is tuned to one real study, so it repeats that result and does not test it.",
+    "Sixteen answers say very little about one person."
+  ]
+}
