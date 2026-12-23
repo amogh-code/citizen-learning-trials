@@ -147,3 +147,45 @@ details p,details li{margin:.6em 0}details ul{padding-left:1.1em}a{color:inherit
 #bench .tray{gap:14px}#bench h2{font-size:clamp(38px,4.6vw,76px)}
 @media(max-width:820px){.dials{gap:20px}.dials .candles{height:104px;gap:16px}.dials .candle{width:48px}#bench h2{font-size:32px}#bench .tray{gap:8px}#bench .go{padding-inline:1.4em}#bench .soft{font-size:16px;padding:6px 0}#bench .row{gap:4px 16px}#bench .dials{gap:20px}}
 @media(max-width:820px){.sheet:has(#bench-in>*) .lights span{font-size:0}#bench .answer{top:19%}#bench .big{top:19%!important}.ways button{font-size:12.5px;font-stretch:82%}}
+
+/* states */
+#trouble{display:none;position:fixed;inset:0;z-index:50;background:#f58ba5;place-content:center;justify-items:center;gap:20px;text-align:center;font-weight:800;font-stretch:75%;font-size:clamp(40px,7vw,90px);line-height:.95;padding:24px}
+.broken #trouble{display:grid}#trouble button{border:0;border-radius:16px;background:var(--olive);color:var(--cream);font-size:28px;font-weight:700;padding:.6em 1em .5em;cursor:pointer}
+.hint{position:absolute;inset:42% 8% auto;text-align:center;font-weight:700;font-size:clamp(19px,2.6vh,27px);color:rgba(45,49,17,.62)}
+.dots{display:flex;gap:16px;align-items:center;top:4.4%}
+.quit{border:0;background:rgba(45,49,17,.12);color:var(--olive);border-radius:10px;font-weight:700;font-size:17px;padding:10px 14px 7px;min-height:44px;cursor:pointer}
+.how{top:5%}
+.tray:has(.go[disabled]) .go[disabled]{cursor:default}
+
+/* the end: your sheet beside the three lines */
+#end{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:0 6vw;align-items:center;padding:9vh 5vw 120px}
+.mine{display:flex;flex-direction:column;align-items:center;gap:18px}.mine canvas{width:100%;max-width:min(430px,58vh);height:auto;border-radius:22px 26px 20px 28px;rotate:-1.6deg}
+#end now-you-know{font-size:clamp(23px,2.35vw,37px)}#end h2{font-size:clamp(50px,6.6vw,108px)}#end .soft{display:inline-block;margin-top:22px;font-weight:600}
+
+/* laptop: keys on show, things answer the mouse before they are pressed */
+@media(hover:hover) and (pointer:fine){
+  .names button,.gut button{position:relative}
+  .names [data-key]::before,.gut [data-key]::before,.ways [data-key]::before{content:attr(data-key);position:absolute;top:7px;left:9px;font:600 14px/1 "Anek Latin";opacity:.62}
+  .ways button{position:relative}
+  .names button:hover{background:#4b5120}.go:not([disabled]):hover{filter:brightness(1.12)}.jars button:hover{background:rgba(255,248,239,.28)}.ways button:not([aria-pressed=true]):hover,.flips button:not([aria-pressed=true]):hover{background:rgba(255,248,239,.24)}.soft:hover{text-decoration-thickness:4px}.candle:hover{filter:brightness(1.05)}
+}
+
+/* phone: everything you press is at the bottom, and the main button sits beside the dot */
+@media(max-width:820px){
+  .grid{padding:max(14px,env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));min-height:540px}
+  .tray .go,#hero-ask .go{order:5;flex:1;min-height:58px;font-size:23px}
+  .tray .go:not(.go ~ .go){margin-left:46px}
+  .tray:has(.next) .go{padding-inline:.5em}
+  #bench .tray{gap:8px}#bench .tray>.row:last-child{display:contents}#bench .soft{width:auto;flex:1 0 30%;text-align:center;min-height:44px;order:3;white-space:nowrap}#bench .flips{flex-wrap:nowrap;order:2}#bench .flips button{flex:1;font-size:15.5px;padding-inline:6px}#bench .go{flex:1 0 76%}
+  #hero .grid{padding-bottom:84px}
+  #hero.lit:not(.on) .grid{padding-bottom:128px}
+  #hero-ask{margin:0}#hero-ask .row{position:absolute;z-index:3;left:60px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));gap:0;flex-direction:column-reverse;align-items:stretch}#hero-ask .go{background:var(--mag);flex:none}#hero-ask .soft{color:var(--cream);text-align:center;min-height:48px;margin-right:46px}
+  #hero.on .grid{padding:38px 8px 56px}
+  .how{font-size:16px;padding-inline:.55em;top:5.4%}.dots{gap:9px}.names button{min-height:58px}.sheet{touch-action:pan-y}
+  .top{top:9%}
+  #end{grid-template-columns:1fr;gap:44px;padding:44px 20px 110px}.mine canvas{max-width:330px}
+}
+
+@media(min-width:821px){#bench .grid{min-height:720px}}
+@media(max-width:820px){@keyframes ring{to{scale:1.03}}}
+@media(min-width:821px) and (max-height:620px){.grid{padding-left:64px}}

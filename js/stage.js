@@ -8,13 +8,21 @@ function look(tone, i) { // a small stock of ready-made moths for each colour
   const key = tone + i; return SPRITES[key] || (SPRITES[key] = sprite(wild(i * 17 + 3, tone), R, 60));
 }
 
+// Moths are drawn once each. Doing it in spare moments means none has to be drawn in mid-flight.
+export function warm(more = []) {
+  const jobs = [...more]; for (const tone of ['olive', 'pink', 'pale', 'you']) for (let i = 0; i < 9; i++) jobs.push(() => look(tone, i));
+  const idle = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 6 }), 60));
+  const go = t => { do jobs.shift()(); while (jobs.length && t.timeRemaining() > 8); if (jobs.length) idle(go); }; idle(go);
+}
+
 export class Stage {
   constructor(canvas, frame, { sky, far, near, front, lamp = true, cord = false, lit = 1, onPull } = {}) {
     Object.assign(this, { canvas, frame, sky, far, near, front, lamp, cord, onPull });
-    this.x = canvas.getContext('2d'); this.moths = []; this.strings = []; this.box = null; this.vel = [0, 0, 0, 0];
-    this.lit = lit; this.glow = lit; this.wind = 0; this.r = rng(9); this.pointer = null; this.seen = false; this.raf = 0;
+    this.x = canvas.getContext('2d', { alpha: false }); // still things: sky, sheet, and moths that have landed
+    this.air = document.createElement('canvas'); this.air.setAttribute('aria-hidden', 'true'); this.air.dataset.busy = ''; canvas.after(this.air); this.y = this.air.getContext('2d'); this.wet = []; this.dull = true; // moving things only
+    this.moths = []; this.down = []; this.strings = []; this.box = null; this.vel = [0, 0, 0, 0];
+    this.ink = null; this.lit = lit; this.glow = lit; this.wind = 0; this.r = rng(9); this.pointer = null; this.seen = false; this.raf = 0;
     this.knob = { x: 0, y: 0, vx: 0, vy: 0, held: false };
-    this.under = null; // painted between the sheet and the moths
     new ResizeObserver(() => { this.size(); this.wake(); }).observe(canvas);
     new ResizeObserver(() => this.wake()).observe(frame);
     new IntersectionObserver(e => { this.seen = e.at(-1).isIntersecting; if (this.seen) this.wake(); }).observe(canvas);
@@ -26,8 +34,10 @@ export class Stage {
   }
   size() {
     const b = this.canvas.getBoundingClientRect(); this.w = b.width; this.h = b.height; this.d = Math.min(2, devicePixelRatio || 1);
-    this.canvas.width = Math.round(b.width * this.d); this.canvas.height = Math.round(b.height * this.d); this.back = null;
+    this.canvas.width = Math.round(b.width * this.d); this.canvas.height = Math.round(b.height * this.d); this.air.width = this.canvas.width; this.air.height = this.canvas.height; this.wet = []; this.back = null; this.dull = true;
   }
+  get under() { return this.ink; } set under(f) { this.ink = f; this.repaint(); } // painted between the sheet and the moths
+  repaint() { this.dull = this.dull || 'ink'; this.wake(); } // call when `under` has something new to show
   wake() { if (!this.raf) { this.last = 0; this.raf = requestAnimationFrame(t => this.tick(t)); } }
   want() { const a = this.canvas.getBoundingClientRect(), b = this.frame.getBoundingClientRect(); return [b.left - a.left, b.top - a.top, b.width, b.height]; }
 
@@ -63,9 +73,11 @@ export class Stage {
   }
   step(dt) {
     let busy = false; const want = this.want();
-    if (!this.box || calm.matches) this.box = want;
-    else for (let i = 0; i < 4; i++) { const f = (want[i] - this.box[i]) * 120 - this.vel[i] * 17; this.vel[i] += f * dt; this.box[i] += this.vel[i] * dt; if (Math.abs(want[i] - this.box[i]) > 0.3 || Math.abs(this.vel[i]) > 2) busy = true; else this.box[i] = want[i]; }
-    if (Math.abs(this.lit - this.glow) > 0.004 && !calm.matches) { this.glow += (this.lit - this.glow) * Math.min(1, dt * 7); busy = true; } else this.glow = this.lit;
+    if (!this.box || calm.matches) { if (String(this.box) !== String(want)) this.dull = true; this.box = want; }
+    else for (let i = 0; i < 4; i++) { const f = (want[i] - this.box[i]) * 120 - this.vel[i] * 17; this.vel[i] += f * dt; this.box[i] += this.vel[i] * dt; if (Math.abs(want[i] - this.box[i]) > 0.3 || Math.abs(this.vel[i]) > 2) busy = this.dull = true; else this.box[i] = want[i]; }
+    if (this.lit !== this.glow) { // a lamp catches, dips and holds
+      this.warm = (this.warm || 0) + dt; const step = calm.matches || this.warm > 0.3 ? this.lit : this.warm > 0.19 ? 0.4 : this.warm > 0.05 ? 0.8 : 0; if (step !== this.glow) { this.glow = step; this.dull = true; } busy = true;
+    }
     const [sx, sy, sw, sh] = this.box;
     for (const m of this.moths) {
       if (m.beat > 0) { m.beat = Math.max(0, m.beat - dt * 2.2); busy = true; }
@@ -100,8 +112,43 @@ export class Stage {
     for (let i = 0; i < w / 7; i++) { const gx = r.range(0, w), gy = h * 0.90 + Math.sin(gx / w * 3 + 4.4) * h * 0.018 + 4, l = r.range(10, 34); x.lineWidth = r.range(1.4, 3); x.beginPath(); x.moveTo(gx, gy + 4); x.quadraticCurveTo(gx + r.range(-3, 3), gy - l * 0.6, gx + r.range(-12, 12), gy - l); x.stroke(); }
     return c;
   }
+  still(m) { return m.home && !(m.beat > 0); }
   draw() {
-    const x = this.x, { w, h, d } = this, [sx, sy, sw, sh] = this.box, g = this.glow;
+    const x = this.x, y = this.y;
+    // landed moths are painted into the still picture once, and lifted out of it when they move
+    if (!this.dull) {
+      const now = new Set(this.moths), up = this.moths.filter(m => m.set && !this.still(m)), gone = this.down.filter(m => !now.has(m));
+      if (up.length + gone.length > 6) this.dull = 'ink'; else for (const m of up.concat(gone)) this.lift(m);
+    }
+    if (this.dull) { this.fresh(this.dull); this.dull = false; }
+    else for (const m of this.moths) if (!m.set && this.still(m)) { m.set = true; this.moth(x, m); }
+    this.down = this.moths.filter(m => m.set);
+    // moving things: wipe only where something was
+    y.setTransform(1, 0, 0, 1, 0, 0); for (const r of this.wet) y.clearRect(...r); this.wet = [];
+    for (const m of this.moths) if (!m.set && !(m.wait > 0 && !m.home && !m.a)) { this.moth(y, m); this.wet.push(this.patch(m, 14)); }
+    this.lines(y); if (this.cord && !this.knob.gone) this.drawCord(y);
+  }
+  fresh(how) { // 'ink': only what is on the sheet changed. true: the light, the size or the sheet itself did
+    const x = this.x; if (how === true || !this.base) { this.base = this.base || document.createElement('canvas'); this.ground(this.base); }
+    x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(this.base, 0, 0); this.write(x);
+    for (const m of this.moths) { m.set = this.still(m); if (m.set) this.moth(x, m); }
+  }
+  write(x) { if (!this.ink) return; const { d } = this; x.save(); x.setTransform(d, 0, 0, d, 0, 0); this.ink(x, ...this.box); x.restore(); }
+  patch(m, extra = 2) { const r = (m.size * 1.3 + extra) * this.d, X = (m.x) * this.d, Y = (m.y) * this.d; return [Math.floor(X - r), Math.floor(Y - r), Math.ceil(r * 2), Math.ceil(r * 2)]; }
+  lift(m) { // put the bare sheet back where this moth was, then its neighbours
+    m.set = false; const [a, b, w, h] = m.at, x = this.x; x.setTransform(1, 0, 0, 1, 0, 0); x.save(); x.beginPath(); x.rect(a, b, w, h); x.clip(); x.drawImage(this.base, a, b, w, h, a, b, w, h); this.write(x);
+    for (const o of this.moths) if (o.set && o !== m && o.at[0] < a + w && o.at[0] + o.at[2] > a && o.at[1] < b + h && o.at[1] + o.at[3] > b) this.moth(x, o, true); x.restore();
+  }
+  moth(x, m, again) {
+    const { d } = this, k = m.size / (m.pic.R || R), fly = !m.home, flap = fly ? 0.5 + 0.5 * Math.abs(Math.sin(this.time * 17 + m.p * 7)) : 1 - 0.55 * Math.sin(m.beat * Math.PI * 2) ** 2 * (m.beat > 0 ? 1 : 0);
+    const turn = fly ? Math.max(-0.5, Math.min(0.5, m.vx * 0.0011)) + m.turn : m.turn, c = Math.cos(turn) * k * d, s = Math.sin(turn) * k * d, W = m.pic.wings.width / 2; if (!again) m.at = this.patch(m);
+    if (fly) { x.globalAlpha = 0.12; x.setTransform(c * flap, s * flap, -s, c, (m.x + 7) * d, (m.y + 12) * d); x.drawImage(m.pic.wings, -W, -W); x.globalAlpha = 1; }
+    x.setTransform(c * flap, s * flap, -s, c, m.x * d, m.y * d); x.drawImage(m.pic.wings, -W, -W);
+    x.setTransform(c, s, -s, c, m.x * d, m.y * d); x.drawImage(m.pic.body, -W, -W);
+  }
+  ground(canvas) { // sky, poles, sheet, lamp and whatever is written on the sheet
+    if (canvas.width !== this.canvas.width || canvas.height !== this.canvas.height) { canvas.width = this.canvas.width; canvas.height = this.canvas.height; }
+    const x = canvas.getContext('2d'), { h, d } = this, [sx, sy, sw, sh] = this.box, g = this.glow;
     x.setTransform(1, 0, 0, 1, 0, 0); if (!this.back) this.back = this.scene(); x.drawImage(this.back, 0, 0); x.setTransform(d, 0, 0, d, 0, 0);
     // poles and line
     x.strokeStyle = this.front; x.lineCap = 'round'; x.lineWidth = 9; const px = Math.min(26, sx * 0.6), base = Math.max(h * 0.92, sy + sh + 20);
@@ -113,36 +160,28 @@ export class Stage {
     x.fillStyle = g > 0.5 ? '#fff8ef' : '#e9b9bd'; x.save(); x.fillStyle = mix([214, 128, 146], [255, 248, 239], g); x.fill(); x.clip();
     if (g > 0.02) { const G = x.createRadialGradient(sx + sw / 2, sy + 10, 10, sx + sw / 2, sy + 10, Math.max(sw, sh) * 0.72); G.addColorStop(0, `rgba(255,222,120,${0.85 * g})`); G.addColorStop(0.45, `rgba(255,234,170,${0.4 * g})`); G.addColorStop(1, 'rgba(255,240,210,0)'); x.fillStyle = G; x.fillRect(sx - 9, sy - 12, sw + 18, sh + 30); }
     x.strokeStyle = 'rgba(120,60,40,.055)'; x.lineWidth = sw * 0.018; for (const f of [0.12, 0.31, 0.7, 0.9]) { x.beginPath(); x.moveTo(sx + sw * f, sy - 10); x.quadraticCurveTo(sx + sw * (f + 0.02), sy + sh / 2, sx + sw * (f - 0.012), sy + sh + 10); x.stroke(); }
-    if (this.under) this.under(x, sx, sy, sw, sh);
     x.restore();
     for (const f of [0.03, 0.34, 0.66, 0.97]) { const y = sy - 9 + 14 * 2 * f * (1 - f) * 1; x.fillStyle = this.far; x.fillRect(sx + sw * f - 3.5, y - 9, 7, 20); }
-    // strings
-    x.font = `700 ${Math.max(15, Math.min(24, sw * 0.036))}px "Anek Latin", sans-serif`; x.textBaseline = 'alphabetic';
+    x.setTransform(d, 0, 0, d, 0, 0); if (this.lamp) this.drawLamp(x, g);
+  }
+  lines(x) {
+    if (!this.strings.length) return; const { d } = this, [sx, sy, sw, sh] = this.box; x.setTransform(d, 0, 0, d, 0, 0); x.lineCap = x.lineJoin = 'round'; x.textBaseline = 'alphabetic'; x.font = `700 ${Math.max(15, Math.min(24, sw * 0.036))}px "Anek Latin", sans-serif`;
     for (const s of this.strings) {
       const a = sx + s.u0 * sw, b = sx + s.u1 * sw, y = sy + s.v * sh, sag = Math.max(-26, Math.min(26, s.vel * 30)); x.strokeStyle = s.colour; x.lineWidth = 3.5; x.beginPath(); x.moveTo(a, y); x.quadraticCurveTo((a + b) / 2, y - sag, b, y); x.stroke();
-    }
-    // moths
-    for (const m of this.moths) {
-      if (m.wait > 0 && !m.home) continue;
-      const k = m.size / (m.pic.R || R), fly = !m.home, flap = fly ? 0.5 + 0.5 * Math.abs(Math.sin(this.time * 17 + m.p * 7)) : 1 - 0.55 * Math.sin(m.beat * Math.PI * 2) ** 2 * (m.beat > 0 ? 1 : 0);
-      const turn = fly ? Math.max(-0.5, Math.min(0.5, m.vx * 0.0011)) + m.turn : m.turn, c = Math.cos(turn) * k * d, s = Math.sin(turn) * k * d, W = m.pic.wings.width / 2;
-      if (fly) { x.globalAlpha = 0.12; x.setTransform(c * flap, s * flap, -s, c, (m.x + 7) * d, (m.y + 12) * d); x.drawImage(m.pic.wings, -W, -W); x.globalAlpha = 1; }
-      x.globalAlpha = m.fade ?? 1;
-      x.setTransform(c * flap, s * flap, -s, c, m.x * d, m.y * d); x.drawImage(m.pic.wings, -W, -W);
-      x.setTransform(c, s, -s, c, m.x * d, m.y * d); x.drawImage(m.pic.body, -W, -W); x.globalAlpha = 1;
-    }
-    x.setTransform(d, 0, 0, d, 0, 0); x.lineJoin = 'round';
-    for (const s of this.strings) { const a = sx + s.u0 * sw, b = sx + s.u1 * sw, y = sy + s.v * sh;
       if (s.say) { x.fillStyle = s.colour; const left = s.u0 < 0.45; x.textAlign = left ? 'left' : 'right'; x.lineWidth = 5; x.strokeStyle = '#fff6e6'; x.strokeText(s.say, left ? a : b, y - 8); x.fillText(s.say, left ? a : b, y - 8); }
+      this.wet.push([Math.floor((a - 6) * d), Math.floor((y - 40) * d), Math.ceil((b - a + 12) * d), Math.ceil(72 * d)]);
     }
-    if (this.lamp) this.drawLamp(x, g);
   }
   drawLamp(x, g) {
     const [hx, hy] = this.hook(), S = Math.min(1, this.w / 700 + 0.35); x.save(); x.translate(hx, hy);
     if (g > 0.02) { const G = x.createRadialGradient(0, 6, 4, 0, 6, 120 * S); G.addColorStop(0, `rgba(255,236,150,${0.95 * g})`); G.addColorStop(1, 'rgba(255,226,130,0)'); x.fillStyle = G; x.beginPath(); x.arc(0, 6, 120 * S, 0, 6.3); x.fill(); }
     x.scale(S, S); x.fillStyle = mix([120, 60, 70], [255, 242, 180], g); x.beginPath(); x.arc(0, 8, 15, 0, 6.3); x.fill();
     x.fillStyle = this.front; x.beginPath(); x.moveTo(-34, 4); x.quadraticCurveTo(-26, -26, -9, -30); x.lineTo(9, -30); x.quadraticCurveTo(26, -26, 34, 4); x.closePath(); x.fill(); x.restore();
-    if (this.cord && !this.knob.gone) { const k = this.knob, sx = hx + 16 * S; x.strokeStyle = this.front; x.lineWidth = 3; x.beginPath(); x.moveTo(sx, hy); x.quadraticCurveTo((sx + k.x) / 2 + k.vx * 0.02, (hy + k.y) / 2, k.x, k.y); x.stroke(); x.fillStyle = '#c4123f'; x.beginPath(); x.ellipse(k.x, k.y + 13, 13, 17, 0, 0, 6.3); x.fill(); }
+  }
+  drawCord(x) {
+    const [hx, hy] = this.hook(), S = Math.min(1, this.w / 700 + 0.35), { d } = this; x.setTransform(d, 0, 0, d, 0, 0); x.lineCap = 'round';
+        const k = this.knob, sx = hx + 16 * S; x.strokeStyle = this.front; x.lineWidth = 3; x.beginPath(); x.moveTo(sx, hy); x.quadraticCurveTo((sx + k.x) / 2 + k.vx * 0.02, (hy + k.y) / 2, k.x, k.y); x.stroke(); x.fillStyle = '#c4123f'; x.beginPath(); x.ellipse(k.x, k.y + 13, 13, 17, 0, 0, 6.3); x.fill();
+    const l = Math.min(hx, k.x) - 60, t = hy - 10; this.wet.push([Math.floor(l * d), Math.floor(t * d), Math.ceil((Math.abs(hx - k.x) + 130) * d), Math.ceil((Math.abs(k.y - t) + 60) * d)]);
   }
 }
 const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(' ')})`;

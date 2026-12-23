@@ -23,7 +23,7 @@ export function bench() {
   const d = { way: 0, coin: 0, peek: 1, n: 16, minutes: [6, 12] };
   const h = new URLSearchParams(location.hash.slice(1)); if (h.has('way')) { d.way = Math.max(0, WAYS.findIndex(w => w.id === h.get('way'))); d.coin = +(h.get('coin') === '1'); d.peek = +(h.get('peek') === '1'); d.n = Math.max(4, Math.min(300, parseInt(h.get('n')) || 16)); const m = (h.get('min') || '').split('-').map(Number); if (m.length === 2 && m.every(v => v >= 2 && v <= 20)) d.minutes = m; }
 
-  const ways = WAYS.map((w, i) => { const b = button('', '', () => { d.way = i; clean(); }); b.innerHTML = pic(w.pic); b.append(w.name); $('ways').append(b); return b; });
+  const ways = WAYS.map((w, i) => { const b = button('', '', () => { d.way = i; clean(); }); b.innerHTML = pic(w.pic); b.append(w.name); b.dataset.key = i + 1; $('ways').append(b); return b; });
   const LAMPS = [['coin', () => d.coin], ['minutes', () => d.minutes[0] === d.minutes[1]], ['moths', () => d.n >= 100], ['one look', () => !d.peek]];
   const lamps = LAMPS.map(([say]) => { const s = el('span'); s.append(el('i'), say); $('lights').append(s); return s; });
   const row = el('div', 'flips'), coin = button('', '', () => { d.coin ^= 1; clean(); }), peek = button('', '', () => { d.peek ^= 1; clean(); }); row.append(coin, peek);
@@ -32,7 +32,7 @@ export function bench() {
   const acts = el('div', 'row'); acts.append(go, dud, send); tray.append(two, row, acts);
 
   function clean() {
-    run++; if (stage.moths.length) stage.clear(); stage.under = null; box.replaceChildren(); draw();
+    run++; if (stage.moths.length) stage.clear(); stage.under = null; box.replaceChildren(el('div', 'hint', 'Nobody has tried it yet')); draw();
   }
   function draw() {
     const w = WAYS[d.way]; ways.forEach((b, i) => b.setAttribute('aria-pressed', i === d.way)); $('bench-old').textContent = w.old; $('bench-new').textContent = w.name;
@@ -55,5 +55,5 @@ export function bench() {
     gs.sort((x, y) => y - x).forEach((win, i) => stage.send({ u: 0.5 + (i % cols - (cols - 1) / 2) * 0.93 / cols, v: 0.4 + Math.floor(i / cols) * 0.5 / rows, size, tone: win ? 'pink' : 'pale', delay: i * 0.014 })); await wait(2700); if (id !== run) return;
     const t = el('div', 'big top', `${wins} of 100 say it works.`); t.style.cssText = 'text-align:center;top:21%'; box.append(t); $('bench-line').textContent = wins > 8 ? 'Your trial invents winners.' : 'Your trial is hard to fool.';
   }
-  draw(); if (h.has('way')) requestAnimationFrame(() => root.scrollIntoView()); return { stage, release, placebo, design: d };
+  coin.dataset.key = 'c'; clean(); if (h.has('way')) requestAnimationFrame(() => root.scrollIntoView()); return { stage, release, placebo, design: d };
 }

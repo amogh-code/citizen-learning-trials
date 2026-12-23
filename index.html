@@ -2,70 +2,71 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (location.search || location.hash) location.replace('play.html' + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Citizen Learning Trials</title>
-<meta name="description" content="Pull the cord. Learn eight moths, find out how your memory works, then run the trial yourself on a thousand pretend volunteers.">
-<meta property="og:title" content="Pull the cord.">
-<meta property="og:description" content="Eight moths, two ways to learn them. Most people guess wrong about which one worked.">
+<meta name="description" content="Does your study trick really work? Test it on yourself, catch six bad trials, then run your own.">
+<meta property="og:title" content="Does your study trick really work?">
+<meta property="og:description" content="Test it on yourself, catch six bad trials, then run your own.">
 <meta property="og:image" content="https://amogh-code.github.io/citizen-learning-trials/pictures/card.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f58ba5">
 <link rel="icon" href="pictures/icon.png">
 <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="start.css">
 </head>
 <body>
+<main>
+  <section id="top">
+    <canvas data-busy aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="words">
+        <p class="who">Citizen Learning Trials</p>
+        <h1>Does your study trick really work?</h1>
+        <p class="what">A learning trial is a fair test. Half try the trick, half don’t, then you compare.</p>
+        <p class="take"><b>Our take</b> Feeling like you learned isn’t proof. Test it, starting with yourself.</p>
+        <div class="go-row"><a class="start" href="play.html" data-touch>Start <kbd>Enter</kbd></a><a class="skip" id="skip" href="play.html#trials">Skip to the trials</a></div>
+        <p class="facts"><span>10 minutes</span><span>phone or laptop</span><span>no sound</span></p>
+      </div>
+      <div class="sheet" aria-hidden="true"><div class="ends"><span>usual way</span><span>the trick</span></div></div>
+    </div>
+  </section>
 
-<section id="hero" class="scene" data-ink="light">
-  <canvas data-busy aria-hidden="true"></canvas>
-  <div class="grid">
-    <div class="say"><h1 id="line">Pull the cord.</h1><div id="hero-ask"></div></div>
-    <div class="sheet" id="hero-sheet"><button id="cord" aria-label="Pull the cord to light the lamp"></button><div id="hero-in" aria-live="polite"></div></div>
-    <div class="tray" id="hero-tray"></div>
-  </div>
-</section>
+  <section id="do">
+    <h2>What you do</h2>
+    <div class="rail">
+      <a href="play.html" class="step"><div class="pic"><canvas data-busy aria-hidden="true"></canvas><div class="sheet"></div></div><b>1. Learn eight moths</b></a>
+      <a href="play.html#trials" class="step"><div class="pic"><canvas data-busy aria-hidden="true"></canvas><div class="sheet"></div></div><b>2. Catch six bad trials</b></a>
+      <a href="play.html#bench" class="step"><div class="pic"><canvas data-busy aria-hidden="true"></canvas><div class="sheet"></div></div><b>3. Run your own</b></a>
+    </div>
+    <p class="get"><b>You leave with</b> a picture of what your memory did, and five questions that sink a bad study claim.</p>
+  </section>
 
-<section id="lab" class="scene" data-ink="light">
-  <canvas data-busy aria-hidden="true"></canvas>
-  <div class="grid">
-    <div class="say"><nav class="jars" id="jars" aria-label="Six trials"></nav><h2 id="lab-line"></h2><p id="lab-sub"></p></div>
-    <div class="sheet" id="lab-sheet"><div class="ends"><span>usual way</span><span id="lab-new"></span></div><div id="lab-in" aria-live="polite"></div></div>
-    <div class="tray" id="lab-tray"></div>
-  </div>
-</section>
+  <section id="guess">
+    <canvas data-busy aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="words">
+        <h2 id="ask">Mint does nothing. 100 scientists test it, and stop when it looks good.</h2>
+        <p class="what" id="ask2">How many say it works?</p>
+        <div class="picks" id="picks"><button type="button" data-touch data-n="1">1</button><button type="button" data-touch data-n="5">5</button><button type="button" data-touch data-n="30">about 30</button></div>
+      </div>
+      <div class="sheet"></div>
+    </div>
+  </section>
 
-<section id="bench" class="scene" data-ink="light">
-  <canvas data-busy aria-hidden="true"></canvas>
-  <div class="grid">
-    <div class="say"><h2 id="bench-line">Now hang your own.</h2><div class="ways" id="ways"></div></div>
-    <div class="sheet" id="bench-sheet"><div class="ends"><span id="bench-old"></span><span id="bench-new"></span></div><div class="lights" id="lights"></div><div id="bench-in" aria-live="polite"></div></div>
-    <div class="tray" id="bench-tray"></div>
-  </div>
-</section>
-
-<section id="end">
-  <now-you-know>
-    <p>Mixing up things that look alike helps you tell them apart. It just feels worse.</p>
-    <p>Check a trial after every pair and stop when it looks good, and a useless idea passes 1 time in 4. It should be 1 in 20.</p>
-    <p>78 in 100 people learned more one way. 78 in 100 said the other way was as good or better.</p>
-  </now-you-know>
-  <div class="folds">
-    <details><summary>How it works</summary>
-      <p>The moth experiment copies one from 2008. Four families come one at a time, four come mixed up, and a coin decides which is which. The test uses moths you have not seen.</p>
-      <p>The crowd on the sheet is pretend. Each one is a small memory model that sees the same moths in the same order and names new ones by likeness. It is tuned so the crowd gives the three numbers from the real study: 35% right one at a time, 61% right mixed, 78 in 100 better off mixed.</p>
-      <p>In the trials, a pretend volunteer has a true ability, some luck and whatever the trial does to them. Runs differ, as real ones do. Two are picked to make their point: the mint run is one where luck looks like proof, and the cold feet run is one where the quitters made the gap.</p>
-      <p>The purse is a real statistical method. Its chance of ever reaching 20 coins when nothing works is at most 1 in 20, however often you look.</p>
-    </details>
-    <details><summary>Where the numbers come from</summary><ul id="sources"></ul></details>
-    <details><summary>What it can't do</summary>
-      <p>Your answers stay in this browser tab. They are not collected, so this is a place to learn how trials work, and not yet a real study.</p>
-      <p>Sixteen answers say very little about one person. The bench uses the average from published reviews, and your own subject, age and class may differ.</p>
-    </details>
-  </div>
-</section>
-
-<script type="module" src="js/main.js"></script>
+  <section id="know">
+    <h2>Good to know</h2>
+    <ul>
+      <li><canvas width="200" height="160" data-tone="pink" aria-hidden="true"></canvas><b>Real</b>The moth test follows a 2008 study. Your own trial is compared with published reviews.</li>
+      <li><canvas width="200" height="160" data-tone="pale" aria-hidden="true"></canvas><b>Pretend</b>Every volunteer except you.</li>
+      <li><canvas width="200" height="160" data-tone="none" aria-hidden="true"></canvas><b>Not proven</b>That playing this makes you study better.</li>
+    </ul>
+    <div class="go-row"><a class="start" href="play.html" data-touch>Start</a><a class="skip" href="how.html">How it works</a></div>
+  </section>
+</main>
+<a class="start bar" href="play.html" data-touch>Start</a>
+<script type="module" src="js/start.js"></script>
 <script src="https://amogh-code.github.io/signature.js" defer></script>
 </body>
 </html>

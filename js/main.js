@@ -1,17 +1,19 @@
 import { hero } from './hero.js';
 import { lab } from './lab.js';
 import { bench } from './bench.js';
+import { card } from './card.js';
+import { keep } from './keep.js';
 
-const SOURCES = [
-  ['The moth experiment: Kornell and Bjork 2008, 120 people', 'https://doi.org/10.1111/j.1467-9280.2008.02127.x'],
-  ['The betting purse: Waudby-Smith and Ramdas', 'https://arxiv.org/abs/2010.09686'],
-  ['Test yourself, 0.51: Adesope and others 2017', 'https://doi.org/10.3102/0034654316689306'],
-  ['Spread it out, 0.74: Latimier and others 2021', 'https://doi.org/10.1007/s10648-020-09572-8'],
-  ['Mix it up, 0.42: Brunmair and Richter 2019', 'https://doi.org/10.1037/bul0000209'],
-  ['Guess first, 0.54: St. Hilaire and others 2023', 'https://doi.org/10.3758/s13423-023-02353-8'],
-  ['Highlighter, 0.36: Ponce and others 2022', 'https://doi.org/10.1007/s10648-021-09654-1'],
-  ['Lo-fi music, no clear effect: Souza and Barbosa 2023', 'https://doi.org/10.5334/joc.273'],
-];
-for (const [say, url] of SOURCES) { const li = document.createElement('li'), a = document.createElement('a'); a.href = url; a.textContent = say; li.append(a); document.getElementById('sources').append(li); }
+hero(); lab(); bench(); card(); keep({ seen: 1 });
+if (location.hash === '#trials') requestAnimationFrame(() => document.getElementById('lab').scrollIntoView({ behavior: 'instant' }));
 
-hero(); lab(); bench();
+// Keyboard: numbers pick, Enter does the next thing, arrows change trial. Keys act on the sheet you are looking at.
+const scenes = [...document.querySelectorAll('.scene')], showing = () => scenes.find(s => { const b = s.getBoundingClientRect(); return b.top < innerHeight / 2 && b.bottom > innerHeight / 2; });
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return; const at = showing(); if (!at) return; const on = e.target, typing = on.matches?.('input,[role=slider]');
+  if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && at.id === 'lab' && !typing) { at.dispatchEvent(new CustomEvent('step', { detail: e.key === 'ArrowRight' ? 1 : -1 })); return; }
+  if (e.key === 'Escape') { at.querySelector('.quit')?.click(); return; }
+  let hit = null; if (e.key === 'Enter') { if (on.closest?.('button,a,summary')) return; hit = at.querySelector('.next') || [...at.querySelectorAll('.go')].find(b => !b.disabled && b.offsetParent) || at.querySelector('.lit') === null && document.getElementById('cord'); if (hit?.id === 'cord') { hit.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); return; } }
+  else hit = [...at.querySelectorAll('[data-key]')].find(b => b.dataset.key === e.key.toLowerCase() && b.offsetParent);
+  if (hit) { e.preventDefault(); hit.click(); }
+});

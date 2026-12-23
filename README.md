@@ -1,6 +1,6 @@
 # Citizen Learning Trials
 
-**Pull the cord: https://amogh-code.github.io/citizen-learning-trials/**
+**Start here: https://amogh-code.github.io/citizen-learning-trials/** ([how it works](https://amogh-code.github.io/citizen-learning-trials/how.html))
 
 ![A lamp-lit sheet covered in moths](pictures/sheet.jpg)
 
@@ -39,10 +39,14 @@ npx http-server -p 8123 .
 | `js/world.js` | Pretend volunteers and trials |
 | `js/stats.js` | Welch's test, the betting purse, honest ranges |
 | `js/stage.js` | Sheet, lamp, cord and flight |
-| `js/hero.js`, `js/lab.js`, `js/bench.js` | The three sheets |
+| `js/hero.js`, `js/lab.js`, `js/bench.js` | The three sheets on `play.html` |
+| `js/start.js`, `index.html` | The start page |
+| `js/how.js`, `how.html` | How it works, with the checks run on the reader's device |
+| `js/keep.js`, `js/card.js` | What this browser remembers, and the sheet you save |
 
 ## Limits
 
+- Nobody has tested whether playing this helps anyone study better.
 - Answers stay in the browser. Nothing is collected, so this is not yet a real study.
 - The trial volunteers are pretend, and the silly methods are made up.
 - The bench uses the average from each review as the truth. Your class may differ.
