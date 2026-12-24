@@ -1,7 +1,7 @@
 // Shared ways of putting a trial on the sheet: two columns of moths, a string at each average.
-import { stack, calm } from './stage.js';
-import { scores } from './world.js';
-import { mean } from './stats.js';
+import { stack, calm } from './stage.js?v=5f2a0fb';
+import { scores } from './world.js?v=5f2a0fb';
+import { mean } from './stats.js?v=5f2a0fb';
 
 export const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 export const button = (say, cls, fn) => { const b = el('button', cls, say); b.type = 'button'; b.dataset.touch = ''; b.onclick = fn; return b; };

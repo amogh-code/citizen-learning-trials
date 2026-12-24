@@ -1,11 +1,13 @@
-import { hero } from './hero.js';
-import { lab } from './lab.js';
-import { bench } from './bench.js';
-import { card } from './card.js';
-import { keep } from './keep.js';
+import { hero } from './hero.js?v=5f2a0fb';
+import { lab } from './lab.js?v=5f2a0fb';
+import { bench } from './bench.js?v=5f2a0fb';
+import { card } from './card.js?v=5f2a0fb';
+import { keep } from './keep.js?v=5f2a0fb';
 
-hero(); lab(); bench(); card(); keep({ seen: 1 });
-if (location.hash === '#trials') requestAnimationFrame(() => document.getElementById('lab').scrollIntoView({ behavior: 'instant' }));
+hero(); const { open } = lab(); bench(); card(); keep({ seen: 1 });
+// links from the other pages open one exact place
+function visit() { const n = /^#trial-([1-6])$/.exec(location.hash), to = n || location.hash === '#trials' ? 'lab' : location.hash === '#sheet' ? 'end' : null; if (n) open(n[1] - 1); if (to) requestAnimationFrame(() => document.getElementById(to).scrollIntoView({ behavior: 'instant' })); }
+visit(); addEventListener('hashchange', visit);
 
 // Keyboard: numbers pick, Enter does the next thing, arrows change trial. Keys act on the sheet you are looking at.
 const scenes = [...document.querySelectorAll('.scene')], showing = () => scenes.find(s => { const b = s.getBoundingClientRect(); return b.top < innerHeight / 2 && b.bottom > innerHeight / 2; });

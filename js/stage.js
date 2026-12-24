@@ -1,6 +1,6 @@
 // The picture: a dusk sky, two poles, a hung sheet, a lamp on a cord, and moths that fly to where they are told.
-import { sprite, wild } from './moth.js';
-import { rng } from './rng.js';
+import { sprite, wild } from './moth.js?v=5f2a0fb';
+import { rng } from './rng.js?v=5f2a0fb';
 
 export const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const R = 30, SPRITES = {};

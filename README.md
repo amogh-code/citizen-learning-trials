@@ -1,6 +1,6 @@
 # Citizen Learning Trials
 
-**Start here: https://amogh-code.github.io/citizen-learning-trials/** ([how it works](https://amogh-code.github.io/citizen-learning-trials/how.html))
+**Start here: https://amogh-code.github.io/citizen-learning-trials/** ([what it does](https://amogh-code.github.io/citizen-learning-trials/product.html), [why](https://amogh-code.github.io/citizen-learning-trials/about.html), [how it’s made](https://amogh-code.github.io/citizen-learning-trials/made.html))
 
 ![A lamp-lit sheet covered in moths](pictures/sheet.jpg)
 
@@ -40,8 +40,10 @@ npx http-server -p 8123 .
 | `js/stats.js` | Welch's test, the betting purse, honest ranges |
 | `js/stage.js` | Sheet, lamp, cord and flight |
 | `js/hero.js`, `js/lab.js`, `js/bench.js` | The three sheets on `play.html` |
-| `js/start.js`, `index.html` | The start page |
-| `js/how.js`, `how.html` | How it works, with the checks run on the reader's device |
+| `index.html`, `product.html`, `about.html`, `made.html` | The four pages, each with its own script in `js/`; `site.css` is their look and `js/site.js` the lamp menu |
+| `tools/pictures.mjs` | Plays the tool and takes every screenshot |
+| `tools/pages.mjs` | Uses every page at seven sizes |
+| `tools/stamp.mjs` | Puts a version on every script address; run `npm run stamp` before publishing |
 | `js/keep.js`, `js/card.js` | What this browser remembers, and the sheet you save |
 
 ## Limits

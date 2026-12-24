@@ -1,11 +1,11 @@
 // The start page: three small loops that really run, and one guess.
-import { Stage, calm, warm } from './stage.js';
-import { rng, freshSeed } from './rng.js';
-import { trial, peeker, scores } from './world.js';
-import { individual, wild, paint, sprite, SPECIES } from './moth.js';
-import { seats, height, PINK, OLIVE } from './show.js';
-import { mean } from './stats.js';
-import { kept } from './keep.js';
+import { Stage, calm, warm } from './stage.js?v=5f2a0fb';
+import { rng, freshSeed } from './rng.js?v=5f2a0fb';
+import { trial, peeker, scores } from './world.js?v=5f2a0fb';
+import { individual, wild, sprite, SPECIES } from './moth.js?v=5f2a0fb';
+import { seats, height, PINK, OLIVE } from './show.js?v=5f2a0fb';
+import { mean } from './stats.js?v=5f2a0fb';
+import { kept } from './keep.js?v=5f2a0fb';
 
 const $ = q => document.querySelector(q), r = rng(freshSeed()), sleep = ms => new Promise(ok => setTimeout(ok, ms));
 const stageIn = (el, look) => new Stage(el.querySelector('canvas'), el.querySelector('.sheet'), look);
@@ -52,8 +52,11 @@ for (const b of $('#picks').children) b.onclick = async () => {
   await sleep(calm.matches ? 0 : 1100); if (me !== busy) return; $('#ask').textContent = `${k} say it works.`; $('#ask2').textContent = said === 30 ? 'You saw it coming. Luck looks like proof if you stop at the right moment.' : 'Luck looks like proof if you stop at the right moment. It should be about 5.';
 };
 
-for (const c of document.querySelectorAll('#know canvas')) { const x = c.getContext('2d'), t = c.dataset.tone; x.translate(100, 76); if (t !== 'none') paint(x, wild(t === 'pink' ? 11 : 20, t), 76, { detail: 160 }); else { const s = sprite(wild(11, 'pale'), 76, 0); x.globalAlpha = 0.2; x.drawImage(s.wings, -s.wings.width / 2, -s.wings.height / 2); x.globalAlpha = 1; x.fillStyle = '#c4123f'; x.font = '800 104px "Anek Latin"'; x.textAlign = 'center'; x.fillText('?', 0, 40); } }
-
-// Start is under the thumb on a phone, and on Enter on a laptop
-const bar = $('.bar'), slide = () => { bar.classList.toggle('low', scrollY > 60 && document.documentElement.scrollHeight - innerHeight - scrollY > 60); }; addEventListener('scroll', slide, { passive: true }); slide();
-addEventListener('keydown', e => { if ((e.key === 'Enter' && !e.target.closest('a,button')) || e.key === 'Escape') location.href = 'play.html' + (e.key === 'Escape' ? '#trials' : ''); });
+// three small pictures of the other pages
+document.fonts.load('800 80px "Anek Latin"').finally(() => { for (const c of document.querySelectorAll('[data-draw]')) { const x = c.getContext('2d'), kind = c.dataset.draw, put = (tone, i, X, Y, s, d = 120) => { const p = sprite(wild(i * 17 + 3, tone), s, d); x.drawImage(p.wings, X - p.wings.width / 2, Y - p.wings.height / 2); x.drawImage(p.body, X - p.body.width / 2, Y - p.body.height / 2); };
+  x.fillStyle = { product: '#b5305c', about: '#4f1c42', made: '#ffe3a1' }[kind]; x.fillRect(0, 0, 640, 440); x.textAlign = 'center';
+  if (kind === 'product') { x.fillStyle = '#fff8ef'; x.font = '800 210px "Anek Latin"'; x.fillText('+31', 320, 250); x.strokeStyle = '#ffd95e'; x.lineWidth = 22; x.lineCap = 'round'; x.beginPath(); x.moveTo(120, 215); x.lineTo(520, 165); x.stroke(); for (let i = 0; i < 4; i++) { x.fillStyle = '#ffc21f'; x.beginPath(); x.roundRect(170 + i * 82, 318, 52, 66, 18); x.fill(); } }
+  if (kind === 'about') for (let i = 0; i < 50; i++) { const col = i % 10, row = Math.floor(i / 10), left = col < 5, n = row * 5 + col % 5; put(n < (left ? 5.5 : 19.5) ? 'pink' : 'olive', i % 9, 58 + col * 54 + (left ? 0 : 40), 62 + row * 78, 27, 60); }
+  if (kind === 'made') { const p = sprite(individual(5, 3), 170, 700), W = p.wings.width / 2; x.drawImage(p.wings, 210 - W, 235 - W); x.drawImage(p.body, 210 - W, 235 - W); x.lineCap = 'round'; for (let i = 0; i < 3; i++) { x.strokeStyle = '#2d3111'; x.lineWidth = 10; x.beginPath(); x.moveTo(450, 130 + i * 90); x.lineTo(590, 130 + i * 90); x.stroke(); x.fillStyle = '#c4123f'; x.beginPath(); x.arc([560, 480, 530][i], 130 + i * 90, 23, 0, 7); x.fill(); } }
+} });
+addEventListener('keydown', e => { if (e.key === 'Escape') location.href = 'play.html#trials'; });

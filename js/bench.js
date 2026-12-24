@@ -1,9 +1,9 @@
 // Your own trial, on a study method that real researchers have tested.
-import { Stage } from './stage.js';
-import { rng, freshSeed } from './rng.js';
-import { trial, gap, pair, SPREAD } from './world.js';
-import { welch } from './stats.js';
-import { el, button, wait, seat, averages, candles, slider } from './show.js';
+import { Stage } from './stage.js?v=5f2a0fb';
+import { rng, freshSeed } from './rng.js?v=5f2a0fb';
+import { trial, gap, pair, SPREAD } from './world.js?v=5f2a0fb';
+import { welch } from './stats.js?v=5f2a0fb';
+import { el, button, wait, seat, averages, candles, slider } from './show.js?v=5f2a0fb';
 
 const $ = id => document.getElementById(id);
 const pic = d => `<svg viewBox="0 0 52 42" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -45,7 +45,7 @@ export function bench() {
   }
   async function release() {
     const id = ++run, w = WAYS[d.way]; stage.clear(); box.replaceChildren(); stage.under = null; await wait(250); if (id !== run) return; let people = experiment(w.g); while (!people.some(p => p.arm) || people.every(p => p.arm)) people = trial(r, { n: Math.max(6, d.n), effect: w.g, minutes: d.minutes });
-    people.forEach(p => { p.score *= 0.74; }); seat(stage, people); await wait(2300); if (id !== run) return; people.forEach(p => { p.score /= 0.74; }); const g = Math.round(gap(people).diff), real = Math.round(w.g * SPREAD), sign = v => v > 0 ? '+' + v : v;
+    const low = stage.want()[3] < 300 ? 0.56 : 0.74; people.forEach(p => { p.score *= low; }); seat(stage, people); await wait(2300); if (id !== run) return; people.forEach(p => { p.score /= low; }); const g = Math.round(gap(people).diff), real = Math.round(w.g * SPREAD), sign = v => v > 0 ? '+' + v : v;
     const a = el('div', 'answer'), one = el('div'), two = el('div', 't'); one.append(el('b', '', sign(g)), 'your trial'); two.append(el('b', '', sign(real)), 'real studies'); a.append(one, two); box.append(a);
     const fair = LAMPS.every(l => l[1]()); $('bench-line').textContent = Math.abs(g - real) <= 4 ? fair ? 'You found the truth.' : 'Right, by luck.' : fair ? 'Fair, but unlucky. Again?' : Math.abs(g) > Math.abs(real) ? 'Your trial made it up.' : 'Your trial missed it.';
   }

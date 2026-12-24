@@ -1,11 +1,11 @@
 // Six small trials. Each has one thing wrong with it, and one thing you can move.
-import { Stage, calm } from './stage.js';
-import { rng, freshSeed } from './rng.js';
-import { trial, scores, gap, pair, peeker, SPREAD } from './world.js';
-import { Purse, welch } from './stats.js';
-import { sprite, wild } from './moth.js';
-import { kept, keep } from './keep.js';
-import { el, button, wait, seat, seats, sizeFor, averages, stamp, points, candles, slider, height, PINK, OLIVE } from './show.js';
+import { Stage, calm } from './stage.js?v=5f2a0fb';
+import { rng, freshSeed } from './rng.js?v=5f2a0fb';
+import { trial, scores, gap, pair, peeker, SPREAD } from './world.js?v=5f2a0fb';
+import { Purse, welch } from './stats.js?v=5f2a0fb';
+import { sprite, wild } from './moth.js?v=5f2a0fb';
+import { kept, keep } from './keep.js?v=5f2a0fb';
+import { el, button, wait, seat, seats, sizeFor, averages, stamp, points, candles, slider, height, PINK, OLIVE } from './show.js?v=5f2a0fb';
 
 const $ = id => document.getElementById(id);
 

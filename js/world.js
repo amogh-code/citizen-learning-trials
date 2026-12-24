@@ -1,5 +1,5 @@
 // Pretend volunteers and pretend trials. Scores run 0 to 100 and spread by about 15 points.
-import { Purse, welch } from './stats.js';
+import { Purse, welch } from './stats.js?v=5f2a0fb';
 
 export const SPREAD = 15;
 const clamp = v => Math.max(1, Math.min(99, v));

@@ -1,6 +1,6 @@
 // The sheet you take home: what your memory did, and five questions for the next study claim.
-import { sprite, wild } from './moth.js';
-import { kept } from './keep.js';
+import { sprite, wild } from './moth.js?v=5f2a0fb';
+import { kept } from './keep.js?v=5f2a0fb';
 
 const ASK = ['Who picked the sides?', 'How many people?', 'Same time for both?', 'When did they stop looking?', 'Who went home early?'];
 export async function card() {

@@ -1,1 +1,13 @@
-{ "name": "citizen-learning-trials", "private": true, "type": "module", "license": "MIT", "scripts": { "test": "node --test", "start": "npx http-server -p 8123 -c-1 ." } }
+{
+  "name": "citizen-learning-trials",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx http-server -p 8123 -c-1 .",
+    "stamp": "node tools/stamp.mjs",
+    "pages": "node tools/pages.mjs",
+    "pictures": "node tools/pictures.mjs"
+  }
+}

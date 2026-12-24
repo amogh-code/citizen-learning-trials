@@ -1,6 +1,6 @@
 // Draws moths. A moth is a small list of numbers (its genome); every wing pattern is laid out
 // on the wing's own grid: s runs from the body to the outer edge, t from the front edge to the back.
-import { rng } from './rng.js';
+import { rng } from './rng.js?v=5f2a0fb';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const hsl = (h, s, l) => `hsl(${h} ${clamp(s, 0, 100)}% ${clamp(l, 0, 100)}%)`;
@@ -140,6 +140,13 @@ export function paint(ctx, g, R, { flap = 1, detail = 0 } = {}) {
   ctx.save(); ctx.rotate(g.tilt); ctx.scale(R * g.size, R * g.size);
   for (const m of [-1, 1]) { ctx.save(); ctx.scale(m * flap, 1); paintWing(ctx, 'hind', g, detail); paintWing(ctx, 'fore', g, detail); ctx.restore(); }
   paintBody(ctx, g, detail);
+  ctx.restore();
+}
+
+// Only the edge of a moth, dashed: one that is missing.
+export function outline(ctx, g, R) {
+  ctx.save(); ctx.rotate(g.tilt); ctx.scale(R, R); ctx.lineWidth = 4.5 / R; ctx.lineCap = 'round'; ctx.setLineDash([9 / R, 11 / R]);
+  for (const m of [-1, 1]) for (const kind of ['hind', 'fore']) { const P = wing(kind, g); ctx.beginPath(); for (let k = 0; k <= 60; k++) { const [x, y] = k <= 15 ? P(k / 15, 0) : k <= 45 ? P(1, (k - 15) / 30) : P((60 - k) / 15, 1); k ? ctx.lineTo(x * m, y) : ctx.moveTo(x * m, y); } ctx.stroke(); }
   ctx.restore();
 }
 

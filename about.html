@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About · Citizen Learning Trials</title>
+<meta name="description" content="What people felt, what happened, and what this cannot do.">
+<meta property="og:title" content="About · Citizen Learning Trials">
+<meta property="og:description" content="What people felt, what happened, and what this cannot do.">
+<meta property="og:image" content="https://amogh-code.github.io/citizen-learning-trials/pictures/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#20240b">
+<link rel="icon" href="pictures/icon.png">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=5f2a0fb">
+</head>
+<body class="page about">
+<nav class="lamps" aria-label="Pages"><a href="./" data-page="home"><i></i><span>Home</span></a><a href="product.html" data-page="product"><i></i><span>Product</span></a><a href="about.html" aria-current="page" data-page="about"><i></i><span>About</span></a><a href="made.html" data-page="made"><i></i><span>How it’s made</span></a><a class="pull" href="play.html" data-touch><i></i><span>Start</span></a></nav>
+<main>
+  <section id="felt" class="stagey">
+    <canvas data-busy aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="words">
+        <h1 id="felt-line">78 in 100 said mixing was no better.</h1>
+        <p class="what" id="felt-sub">Real people, 2008. They had just taken the test.</p>
+        <div class="flip" id="flip"><button type="button" aria-pressed="true" data-touch>What they felt</button><button type="button" aria-pressed="false" data-touch>What happened</button></div>
+        <p class="take"><b>Our take</b> Feeling like you learned isn’t proof.</p>
+      </div>
+      <div class="sheet"></div>
+    </div>
+  </section>
+  <section id="why">
+    <div class="two"><h2>Everyone has a study tip. This is for the next question: says who?</h2><canvas width="640" height="560" id="asker" aria-hidden="true"></canvas></div>
+  </section>
+  <section id="cannot">
+    <h2>What it can’t do</h2>
+    <ul>
+      <li><canvas width="300" height="230" aria-hidden="true"></canvas><b>Read your memory</b>Sixteen moths is a hint, not a verdict.</li>
+      <li><canvas width="300" height="230" aria-hidden="true"></canvas><b>Bring a real crowd</b>Every volunteer but you is pretend.</li>
+      <li><canvas width="300" height="230" aria-hidden="true"></canvas><b>Promise better marks</b>Nobody has tested whether playing this helps you study.</li>
+      <li><canvas width="300" height="230" aria-hidden="true"></canvas><b>Speak for your class</b>The bench uses averages. People and subjects differ.</li>
+    </ul>
+  </section>
+  <section id="yours">
+    <h2>Your answers stay here</h2>
+    <p class="what" id="kept-say">Nothing is sent anywhere.</p>
+    <button type="button" class="btn" id="forget" data-touch disabled>Nothing saved yet</button>
+  </section>
+  <section class="end"><h2>Says who? Says you.</h2><a class="start" href="play.html" data-touch>Start</a></section>
+</main>
+<script type="module" src="js/site.js?v=5f2a0fb"></script>
+<script type="module" src="js/about.js?v=5f2a0fb"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

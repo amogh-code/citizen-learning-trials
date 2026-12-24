@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How it’s made · Citizen Learning Trials</title>
+<meta name="description" content="Moths from numbers, volunteers from luck, and the checks run on your device.">
+<meta property="og:title" content="How it’s made · Citizen Learning Trials">
+<meta property="og:description" content="Moths from numbers, volunteers from luck, and the checks run on your device.">
+<meta property="og:image" content="https://amogh-code.github.io/citizen-learning-trials/pictures/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#20240b">
+<link rel="icon" href="pictures/icon.png">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=5f2a0fb">
+</head>
+<body class="page made">
+<nav class="lamps" aria-label="Pages"><a href="./" data-page="home"><i></i><span>Home</span></a><a href="product.html" data-page="product"><i></i><span>Product</span></a><a href="about.html" data-page="about"><i></i><span>About</span></a><a href="made.html" aria-current="page" data-page="made"><i></i><span>How it’s made</span></a><a class="pull" href="play.html" data-touch><i></i><span>Start</span></a></nav>
+<main>
+  <section id="moth">
+    <div class="two">
+      <div class="words">
+        <h1>A moth is a list of numbers.</h1>
+        <p class="what" id="moth-say">Move one.</p>
+        <div class="dials" id="dials"></div>
+        <button type="button" class="btn" id="another" data-touch>Another moth</button>
+      </div>
+      <canvas id="big" width="1000" height="840" data-busy role="img" aria-label="A moth that changes with the sliders"></canvas>
+    </div>
+  </section>
+  <section id="person">
+    <h2>So is a volunteer.</h2>
+    <p class="what" id="person-say">The trick is one slice. The rest was there already.</p>
+    <div id="stackup"></div>
+    <button type="button" class="btn" id="next-person" data-touch>Next volunteer</button>
+  </section>
+  <section id="memory">
+    <h2>The crowd gets bored.</h2>
+    <p class="what">Each pretend visitor sees the same moths as you. The same kind again and again fades from its memory.</p>
+    <div class="rows"><div><p>One kind at a time</p><canvas width="1200" height="190" data-row="alone" role="img" aria-label="Five moths of one kind, each fainter than the last"></canvas></div><div><p>All mixed up</p><canvas width="1200" height="190" data-row="mixed" role="img" aria-label="Five moths of different kinds, all clear"></canvas></div></div>
+    <p class="note">How fast it fades is our guess, tuned until the crowd matched one real study.</p>
+  </section>
+  <section class="checks">
+    <h2>Checked on your device, just now</h2>
+    <p class="what">Pale is the target. Pink is ours.</p>
+    <div id="checks"></div>
+    <p class="note">The first three were tuned to match the real study, so they show the model works as meant. They are not new evidence. The last three check the maths.</p>
+    <button type="button" class="btn" id="rerun" data-touch disabled>Run them again</button>
+  </section>
+  <section id="flow">
+    <h2>No server. No library.</h2>
+    <p class="what">Plain JavaScript in your browser, about 215 KB with the font.</p>
+    <div id="map"></div>
+  </section>
+  <section id="cost">
+    <h2>What we chose, and what it cost</h2>
+    <div class="pairs">
+      <div class="head"><b>We chose</b><span>It cost us</span></div>
+      <div><b>Moths, not paintings</b><span>Our version has never been tried on real people</span></div>
+      <div><b>No server</b><span>Visitors’ answers can’t add up to a real study</span></div>
+      <div><b>A crowd tuned to one study</b><span>It repeats that result. It can’t confirm it</span></div>
+      <div><b>Made-up tricks</b><span>Mint and cold feet do nothing here because we said so</span></div>
+      <div><b>Two runs picked to make a point</b><span>Mint and cold feet always start with a false win</span></div>
+    </div>
+  </section>
+  <section id="from">
+    <details><summary>Where the numbers come from</summary><ul id="sources"></ul></details>
+  </section>
+  <section class="end"><h2>Now see it move.</h2><a class="start" href="play.html" data-touch>Start</a></section>
+</main>
+<script type="module" src="js/site.js?v=5f2a0fb"></script>
+<script type="module" src="js/made.js?v=5f2a0fb"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

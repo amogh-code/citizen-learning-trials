@@ -1,9 +1,9 @@
 // You are the volunteer. Forty moths in two minutes, sixteen new ones to name, one guess, then the truth.
-import { Stage, calm, warm } from './stage.js';
-import { individual, paint, sprite, SPECIES } from './moth.js';
-import { plan, imagine } from './learner.js';
-import { freshSeed } from './rng.js';
-import { keep } from './keep.js';
+import { Stage, calm, warm } from './stage.js?v=5f2a0fb';
+import { individual, paint, sprite, SPECIES } from './moth.js?v=5f2a0fb';
+import { plan, imagine } from './learner.js?v=5f2a0fb';
+import { freshSeed } from './rng.js?v=5f2a0fb';
+import { keep } from './keep.js?v=5f2a0fb';
 
 const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };

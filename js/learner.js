@@ -3,8 +3,8 @@
 // The one idea in it (Carvalho and Goldstone's sequential attention): you notice what CHANGED since the
 // last moth. If the last one had another name, the change you notice is the one that matters.
 // And the fifth moth in a row with the same name gets less of a look than the first.
-import { SPECIES } from './moth.js';
-import { rng } from './rng.js';
+import { SPECIES } from './moth.js?v=5f2a0fb';
+import { rng } from './rng.js?v=5f2a0fb';
 
 // What can be seen on a moth, as plain numbers. Shade and size are there too, as distractions.
 const LOOK = SPECIES.map(s => [s.group * 3, s.bands.length === 1 ? 0 : s.bands.length === 2 ? 1 : 2, s.eye ? (s.eye[0] === 'fore' ? 1 : -1) : 0, s.eye && s.eye[0] === 'fore' ? (s.eye[1] > 0.5 ? 1 : 0) : 0.5, s.scallop ? 1 : 0, s.dots ? 1 : 0]);
