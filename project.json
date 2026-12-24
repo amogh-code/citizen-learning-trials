@@ -1,6 +1,9 @@
 {
   "title": "Citizen Learning Trials",
   "words": "Moth trials",
+  "line": "Learn eight kinds of moth and find out how your own memory works.",
+  "section": "learn",
+  "wow": 1,
   "play": "play.html",
   "what": [
     "Pull a cord, light a lamp, and find out how your own memory works by learning eight kinds of moth.",
